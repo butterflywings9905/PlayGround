@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Butterfly World — describe any butterfly, bring it to life with AI, catch it in a glass jar, and pin it in your black butterfly cabinet. Log every creation and its meaning in the Butterflies of the World Encyclopedia.">
+  <title>Butterfly World — A Naturalist’s Atelier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1b16'/%3E%3Cpath d='M32 33C22 12 6 10 8 26c1 10 12 15 24 10M32 33c10-21 26-23 24-7-1 10-12 15-24 10M32 33c-10 5-14 14-8 19 4 3 8-2 8-8 0 6 4 11 8 8 6-5 2-14-8-19z' fill='%23e6bb6c'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/greenhouse.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-overlays.css">
+</head>
+<body data-tab="create">
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 64 64">
+      <path d="M32 32C24 18 10 10 6 17c-4 7 4 17 26 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32 32c8-14 22-22 26-15 4 7-4 17-26 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32 32c-10 2-20 10-18 18 2 7 11 5 18-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32 32c10 2 20 10 18 18-2 7-11 5-18-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M28 24c0-5 1-8 4-10 3 2 4 5 4 10" fill="currentColor"/>
+      <circle cx="15" cy="22" r="2.6" fill="currentColor" opacity=".65"/><circle cx="49" cy="22" r="2.6" fill="currentColor" opacity=".65"/>
+      <circle cx="19" cy="43" r="2" fill="currentColor" opacity=".5"/><circle cx="45" cy="43" r="2" fill="currentColor" opacity=".5"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7L11 3.5z" fill="currentColor"/>
+      <path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z" fill="currentColor" opacity=".8"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6.5C10 4.8 7.3 4.3 4 4.6v13.2c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7V4.6c-3.3-.3-6 .2-8 1.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 6.5v13M7 8.7c1.2 0 2.3.2 3.2.7M7 12c1.2 0 2.3.2 3.2.7M17 8.7c-1.2 0-2.3.2-3.2.7M17 12c-1.2 0-2.3.2-3.2.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cabinet" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M4 9h16M4 15h16M12 3v18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="8" cy="6" r=".9" fill="currentColor"/><circle cx="16" cy="6" r=".9" fill="currentColor"/>
+      <circle cx="8" cy="12" r=".9" fill="currentColor"/><circle cx="16" cy="12" r=".9" fill="currentColor"/>
+      <circle cx="8" cy="18" r=".9" fill="currentColor"/><circle cx="16" cy="18" r=".9" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M15.5 9c1.1 1.7 1.1 4.3 0 6M18.3 6.5c2.4 3.1 2.4 7.9 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9.4 9.3a2.7 2.7 0 115 1.3c-.7 1-2.4 1.3-2.4 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="12" cy="17" r="1.05" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M9 3h6l-1 5 4 4v2H6v-2l4-4-1-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 14v7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M19.5 4.5C11 4.5 5 8 5 14.5c0 2 .8 3.7 2 5 4.5-8 9-9.5 12.5-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M5.5 20c1.5-5 5-8.5 10-11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <div class="scene-bg"></div>
+    <div class="scene-veil"></div>
+    <div class="scene-glow glow-left"></div>
+    <div class="scene-glow glow-center"></div>
+    <div class="leaf-shadow leaf-a"></div>
+    <div class="leaf-shadow leaf-b"></div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><svg><use href="#i-logo"></use></svg></span>
+        <div class="brand-text">
+          <h1>Butterfly World</h1>
+          <p>A Naturalist’s Atelier</p>
+        </div>
+      </div>
+
+      <div class="top-stats" aria-label="Collection progress">
+        <div class="stat">
+          <span class="stat-icon"><svg><use href="#i-book"></use></svg></span>
+          <span class="stat-copy"><b id="statLogged">4</b><small>species logged</small></span>
+        </div>
+        <span class="stat-divider"></span>
+        <div class="stat">
+          <span class="stat-icon"><svg><use href="#i-pin"></use></svg></span>
+          <span class="stat-copy"><b><span id="statPinned">3</span><i>/12</i></b><small>pinned in cabinet</small></span>
+        </div>
+        <span class="stat-divider"></span>
+        <div class="stat stat-status">
+          <i class="live-dot" id="studioDot"></i>
+          <span class="stat-copy"><b class="stat-ai" id="statStudio">AI Studio ready</b><small>prompt-to-wing engine</small></span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn top-icon" id="soundToggle" type="button" aria-label="Mute sound" title="Sound on">
+          <svg><use id="soundIcon" href="#i-sound"></use></svg>
+        </button>
+        <button class="icon-btn top-icon" id="helpBtn" type="button" aria-label="How to play" title="How to play">
+          <svg><use href="#i-help"></use></svg>
+        </button>
+        <button class="gold-outline-btn" id="topBookBtn" type="button">
+          <svg><use href="#i-book"></use></svg><span>Encyclopedia</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ─────────────  PROMPT STUDIO  ───────────── -->
+      <section class="panel studio" id="studio" aria-labelledby="studioTitle">
+        <div class="studio-ornament" aria-hidden="true"></div>
+        <p class="eyebrow"><span></span>The Prompt Studio</p>
+        <h2 class="display" id="studioTitle">Bring a butterfly <em>to life.</em></h2>
+        <p class="lede">Describe any butterfly in words. Our studio paints it, catches it in glass, and helps you pin it in your cabinet.</p>
+
+        <div class="prompt-card" id="promptCard">
+          <div class="prompt-head">
+            <label for="promptInput">Your vision</label>
+            <span class="char-count"><span id="charCount">0</span> / 180</span>
+          </div>
+          <textarea id="promptInput" maxlength="180" rows="3" spellcheck="false" autocomplete="off" placeholder="A moonlit sapphire swallowtail with silver spots and ink-black edges…"></textarea>
+          <div class="prompt-tools">
+            <button class="surprise-btn" id="surpriseBtn" type="button"><svg><use href="#i-dice"></use></svg> Surprise me</button>
+            <span class="prompt-engine"><i></i> Prompt-to-Wing AI</span>
+          </div>
+        </div>
+
+        <div class="chip-block">
+          <div class="chip-label"><span>Or start from a spark</span><span class="chip-rule"></span></div>
+          <div class="chips" id="chips" role="group" aria-label="Example butterfly prompts"></div>
+        </div>
+
+        <button class="create-btn" id="createBtn" type="button">
+          <span class="create-shine" aria-hidden="true"></span>
+          <svg><use href="#i-sparkles"></use></svg>
+          <span id="createBtnText">Bring to Life</span>
+          <span class="create-key" aria-hidden="true">↵</span>
+        </button>
+
+        <div class="studio-meta">
+          <span class="meta-live"><i></i><span id="studioStatusText">AI portrait studio connected</span></span>
+          <span class="meta-dot"></span>
+          <span>instant preview, then refined in painted detail</span>
+        </div>
+
+        <div class="fieldnotes">
+          <p class="fieldnotes-title">Field notes</p>
+          <ol>
+            <li><span class="step-num">1</span><div><b>Describe it</b><small>Colors, moods, patterns, a whole dream.</small></div></li>
+            <li><span class="step-num">2</span><div><b>Catch it in glass</b><small>Your new species appears in the jar.</small></div></li>
+            <li><span class="step-num">3</span><div><b>Pin &amp; log it</b><small>Collect it into the cabinet and Encyclopedia.</small></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ─────────────  GLASS JAR STAGE  ───────────── -->
+      <section class="jar-stage" id="jarStage" aria-label="Specimen jar">
+        <div class="jar-top">
+          <span class="eyebrow-small"><span></span>The Glass Jar</span>
+          <span class="jar-state" id="jarState"><i></i>Specimen waiting</span>
+        </div>
+
+        <div class="jar-wrap" id="jarWrap">
+          <div class="jar-halo" aria-hidden="true"></div>
+          <div class="jar-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="jar" id="jar">
+            <div class="jar-desk" aria-hidden="true"></div>
+            <div class="jar-aura" aria-hidden="true"></div>
+            <div class="jar-body" aria-hidden="true"></div>
+            <div class="jar-butterfly" id="jarButterfly">
+              <img id="jarImage" alt="" draggable="false">
+            </div>
+            <div class="jar-empty-art" id="jarEmptyArt" aria-hidden="true">
+              <svg><use href="#i-logo"></use></svg>
+              <span>empty</span>
+            </div>
+            <div class="jar-front" aria-hidden="true"></div>
+            <div class="jar-neck" aria-hidden="true"></div>
+            <div class="jar-rim" aria-hidden="true"></div>
+            <div class="jar-cork" aria-hidden="true"></div>
+            <div class="jar-tag" id="jarTag"><span id="jarTagNo">No. 04</span><i></i></div>
+            <div class="jar-brew" id="jarBrew" aria-hidden="true">
+              <span class="brew-ring r1"></span><span class="brew-ring r2"></span>
+              <span class="brew-core"><svg><use href="#i-sparkles"></use></svg></span>
+              <span class="brew-word" id="brewWord">Shaping wings…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jar-bottom">
+          <button class="book-peek" id="bookPeek" type="button" aria-label="Open the Butterflies of the World Encyclopedia">
+            <span class="book-cover">
+              <span class="book-spine"></span>
+              <span class="cover-frame"></span>
+              <span class="cover-top-ornament">✦</span>
+              <span class="cover-title">Butterflies<br><i>of the</i><br>World</span>
+              <span class="cover-sub">Encyclopedia</span>
+              <span class="cover-butterflies" aria-hidden="true">
+                <img class="cb cb-1" src="assets/butterflies/morpho.webp" alt="">
+                <img class="cb cb-2" src="assets/butterflies/monarch.webp" alt="">
+                <img class="cb cb-3" src="assets/butterflies/emerald.webp" alt="">
+                <img class="cb cb-4" src="assets/butterflies/rose.webp" alt="">
+                <svg class="cb cb-5" viewBox="0 0 64 48"><path d="M32 24C22 6 4 4 4 17c0 9 14 12 28 9M32 24c10-18 28-20 28-7 0 9-14 12-28 9M32 24c-7 4-12 12-8 17 3 3 7-1 8-8 1 7 5 11 8 8 4-5-1-13-8-17z" fill="#d8a6ff"/><path d="M30 15c0-5 1-8 2-9 1 1 2 4 2 9z" fill="#f7d47a"/></svg>
+              </span>
+              <span class="cover-bottom"><span>Vol. I</span><i>✦</i><span>Field Edition</span></span>
+            </span>
+            <span class="book-hint">Open the Encyclopedia</span>
+          </button>
+
+          <div class="jar-info" id="jarInfo">
+            <p class="eyebrow-small"><span></span><span id="jarEyebrow">Freshly captured</span></p>
+            <h2 id="jarName">Rose Pearl</h2>
+            <p class="latin" id="jarLatin">Morpho roseus</p>
+            <p class="jar-meaning" id="jarMeaning">Tenderness, friendship &amp; self-compassion</p>
+            <div class="jar-actions">
+              <button class="collect-btn" id="collectBtn" type="button">
+                <svg><use href="#i-pin"></use></svg><span id="collectLabel">Collect &amp; Pin to Cabinet</span>
+              </button>
+              <button class="icon-btn jar-book-btn" id="jarBookBtn" type="button" aria-label="Read this butterfly’s meaning" title="Read its meaning">
+                <svg><use href="#i-book"></use></svg>
+              </button>
+            </div>
+            <p class="jar-ai-state" id="jarAiState"><i></i><span>Painted by AI portrait studio</span></p>
+          </div>
+
+          <div class="jar-info jar-info-empty" id="jarEmptyInfo" hidden>
+            <p class="eyebrow-small"><span></span>The jar is empty</p>
+            <h2>What will you dream up?</h2>
+            <p class="jar-meaning">Write a few words in the Prompt Studio, then let the wings take shape.</p>
+            <div class="jar-actions">
+              <button class="collect-btn" id="emptyCreateBtn" type="button"><svg><use href="#i-sparkles"></use></svg><span>Describe a butterfly</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────  BLACK CABINET  ───────────── -->
+      <section class="panel cabinet-panel" id="cabinetPanel" aria-labelledby="cabinetTitle">
+        <div class="cab-head">
+          <div>
+            <p class="eyebrow"><span></span>The Collection</p>
+            <h2 class="display-small" id="cabinetTitle">The Black Cabinet</h2>
+          </div>
+          <div class="cab-count"><b id="cabPinned">3</b><span>/ 12 pinned</span></div>
+        </div>
+
+        <div class="cabinet">
+          <div class="cab-crown" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+          <div class="cabinet-frame">
+            <div class="cabinet-topline" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            <div class="cabinet-grid" id="cabinetGrid"></div>
+            <div class="cabinet-plaque" aria-hidden="true">
+              <span>Butterfly World</span>
+              <small>Curator’s Cabinet · Est. 1859</small>
+            </div>
+            <div class="cabinet-glass" aria-hidden="true"></div>
+          </div>
+          <div class="cab-feet" aria-hidden="true"><i></i><i></i></div>
+        </div>
+
+        <button class="cab-expand ghost-btn" id="expandCabinetBtn" type="button">
+          <svg><use href="#i-expand"></use></svg><span>Inspect the full cabinet</span>
+        </button>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Primary navigation">
+      <button type="button" data-nav="create" class="active"><svg><use href="#i-sparkles"></use></svg><span>Atelier</span></button>
+      <button type="button" data-nav="cabinet"><svg><use href="#i-cabinet"></use></svg><span>Cabinet</span></button>
+      <button type="button" data-nav="book"><svg><use href="#i-book"></use></svg><span>Encyclopedia</span></button>
+    </nav>
+  </div>
+
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ─────────────  ENCYCLOPEDIA MODAL  ───────────── -->
+  <div class="modal" id="encyclopediaModal" aria-hidden="true">
+    <div class="modal-scrim" data-close="encyclopedia"></div>
+    <div class="book-spread" role="dialog" aria-modal="true" aria-label="Butterflies of the World Encyclopedia">
+      <button class="modal-close" type="button" data-close="encyclopedia" aria-label="Close encyclopedia"><svg><use href="#i-close"></use></svg></button>
+      <div class="book-page book-left">
+        <div class="book-page-head">
+          <p class="eyebrow"><span></span>Vol. I · Field Edition</p>
+          <h2>Butterflies of the World</h2>
+          <p class="book-sub">Encyclopedia of creations &amp; their meanings</p>
+        </div>
+        <div class="ency-cover-strip" aria-hidden="true">
+          <div class="mini-cover">
+            <span class="mini-cover-title">Butterflies<br><i>of the</i><br>World</span>
+            <img class="mc mc1" src="assets/butterflies/morpho.webp" alt="">
+            <img class="mc mc2" src="assets/butterflies/monarch.webp" alt="">
+            <img class="mc mc3" src="assets/butterflies/emerald.webp" alt="">
+            <img class="mc mc4" src="assets/butterflies/rose.webp" alt="">
+            <span class="mini-cover-sub">Encyclopedia</span>
+          </div>
+          <div class="ency-cover-copy">
+            <b>Every creation, remembered.</b>
+            <span>Each butterfly you dream up is logged here with its colors, its story and the meaning it carries.</span>
+          </div>
+        </div>
+        <div class="ency-toolbar">
+          <span class="ency-count" id="encyCount">4 entries</span>
+          <label class="ency-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="encySearch" type="search" placeholder="Search species or meaning…" autocomplete="off" aria-label="Search the encyclopedia"></label>
+        </div>
+        <div class="ency-list" id="encyList" role="listbox" aria-label="Logged butterfly species"></div>
+        <div class="page-foot"><span>— i —</span><span>The Atelier Press</span></div>
+      </div>
+      <div class="book-spine" aria-hidden="true"></div>
+      <div class="book-page book-right" id="encyDetail"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────  CABINET MODAL  ───────────── -->
+  <div class="modal" id="cabinetModal" aria-hidden="true">
+    <div class="modal-scrim" data-close="cabinet"></div>
+    <div class="cab-modal" role="dialog" aria-modal="true" aria-label="The Black Cabinet">
+      <button class="modal-close light" type="button" data-close="cabinet" aria-label="Close cabinet"><svg><use href="#i-close"></use></svg></button>
+      <div class="cab-modal-head">
+        <p class="eyebrow"><span></span>The Collection</p>
+        <h2>The Black Cabinet</h2>
+        <p><span id="cabModalPinned">3</span> of 12 mounts pinned. Select any specimen to open its page in the Encyclopedia.</p>
+      </div>
+      <div class="cab-modal-showcase">
+        <div class="cabinet-frame large">
+          <div class="cabinet-topline" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+          <div class="cabinet-grid large" id="cabinetGridLarge"></div>
+          <div class="cabinet-plaque" aria-hidden="true"><span>Butterfly World</span><small>Curator’s Cabinet · Est. 1859</small></div>
+          <div class="cabinet-glass" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────  HOW TO PLAY MODAL  ───────────── -->
+  <div class="modal" id="helpModal" aria-hidden="true">
+    <div class="modal-scrim" data-close="help"></div>
+    <div class="help-card" role="dialog" aria-modal="true" aria-label="How to play">
+      <button class="modal-close" type="button" data-close="help" aria-label="Close help"><svg><use href="#i-close"></use></svg></button>
+      <p class="eyebrow"><span></span>A Curator’s Primer</p>
+      <h2>How to build your world</h2>
+      <div class="help-steps">
+        <div><span>1</span><h3>Dream it in words</h3><p>Type any butterfly you can imagine — colors, patterns, moods, a whole scene. Or tap a spark for inspiration.</p></div>
+        <div><span>2</span><h3>Watch it take wing</h3><p>Press <b>Bring to Life</b>. A detailed preview appears in the glass jar at once while the AI portrait studio paints a realistic specimen.</p></div>
+        <div><span>3</span><h3>Catch it in glass</h3><p>When a butterfly is resting in the jar, press <b>Collect &amp; Pin to Cabinet</b> to send it fluttering into the Black Cabinet.</p></div>
+        <div><span>4</span><h3>Keep its meaning</h3><p>Every creation is logged in the <b>Butterflies of the World Encyclopedia</b> with its symbolism. Tap the book on the desk — or any pinned specimen — to read its page.</p></div>
+      </div>
+      <button class="help-start gold-btn" type="button" data-close="help"><svg><use href="#i-sparkles"></use></svg> Start creating</button>
+      <p class="help-note">Your cabinet and Encyclopedia are saved on this device. A full cabinet holds 12 pinned specimens — release one from its Encyclopedia page to make room for another. Logged species stay forever.</p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
